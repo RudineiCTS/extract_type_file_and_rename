@@ -36,7 +36,7 @@ def processar_pasta(caminho_pasta: str, ocr_isWorkes:bool):
         nome_sem_extensao = os.path.splitext(nome_arquivo)[0]
 
         print(f"  Processando: {nome_arquivo}")
-
+        sys.stdout.flush()
         texto, metodo = extrair_texto_pdf(caminho_completo,ocr_isWorkes)
 
         if not texto.strip():

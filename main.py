@@ -1,8 +1,10 @@
 import sys
+import io
 from src.automation.process_folder import processar_pasta
 from src.service.ocr_service import verify_ocr_is_working
 from src.configuration.config import PASTA
 
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
 # ─── Entry point ──────────────────────────────────────────────────────────────
 OCR_DISPONIVEL = verify_ocr_is_working()
